@@ -1,0 +1,7 @@
+{
+  "accessToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6InMxIn0.mock-access-token.signature",
+  "entitlements": [],
+  "issuer": "https://entitlements.auth.riotgames.com",
+  "subject": "00000000-0000-4000-8000-000000000001",
+  "token": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImszIn0.mock-entitlements-token.signature"
+}

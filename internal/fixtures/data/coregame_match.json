@@ -1,0 +1,242 @@
+{
+  "GamePodID": "aresriot.aws-euc1-prod.eu-gp-frankfurt-1",
+  "IsReconnectable": true,
+  "MapID": "/Game/Maps/Ascent/Ascent",
+  "MatchID": "1d453ab4-681b-8791-8394-e6155fcf16fa",
+  "ModeID": "/Game/GameModes/Bomb/BombGameMode.BombGameMode_C",
+  "Players": [
+    {
+      "CharacterID": "add6443a-41bd-e414-f6ad-e58d267f4e95",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 204,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "5f0e99b1-2515-3fdb-6893-03a241801469",
+        "PlayerTitleID": "1e01661e-5374-b374-9518-64c693b038bf",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "00000000-0000-4000-8000-000000000001"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 11,
+        "Rank": 18,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "00000000-0000-4000-8000-000000000001",
+      "TeamID": "Blue"
+    },
+    {
+      "CharacterID": "320b2a48-4d9b-a075-30f1-1f93a9b638fa",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 87,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "64a6a64c-000b-f8f3-165a-a61efe7c0df0",
+        "PlayerTitleID": "c42a1b56-2bd5-44b3-91bd-6b97666db722",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "fab256e5-008d-9593-f147-6c9b7dd7a6a1"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 20,
+        "Rank": 17,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "fab256e5-008d-9593-f147-6c9b7dd7a6a1",
+      "TeamID": "Blue"
+    },
+    {
+      "CharacterID": "8e253930-3124-11e9-be76-1cb14c4f7d0f",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 142,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "d8a0760f-3563-7875-69dd-437fcaf95d93",
+        "PlayerTitleID": "a4c55c14-ff86-2825-bdb9-bdf129522b17",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "b7dd5f5a-3417-f85d-92a8-9a1172d8f7e1"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 30,
+        "Rank": 21,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "b7dd5f5a-3417-f85d-92a8-9a1172d8f7e1",
+      "TeamID": "Blue"
+    },
+    {
+      "CharacterID": "1e58de9c-4950-5125-93e9-a0aee9f98746",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 31,
+        "HideAccountLevel": true,
+        "Incognito": false,
+        "PlayerCardID": "947a30fe-46db-b56d-ccea-408cf14e6584",
+        "PlayerTitleID": "bc7a5811-8913-7aad-dc98-30a71b0e92b8",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "7849ebcb-02b9-a1e2-6270-c294a8799613"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 0,
+        "Rank": 0,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "7849ebcb-02b9-a1e2-6270-c294a8799613",
+      "TeamID": "Blue"
+    },
+    {
+      "CharacterID": "f94c3b30-42be-e959-889c-5aa313dda2b7",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 256,
+        "HideAccountLevel": false,
+        "Incognito": true,
+        "PlayerCardID": "c9f92e2d-b02b-6299-ccae-eedadce0e120",
+        "PlayerTitleID": "5c0995d9-fd92-c2c4-1bd2-4ad454ee01c9",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "3613d238-33ae-a526-fe0f-14643411f435"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 50,
+        "Rank": 26,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "3613d238-33ae-a526-fe0f-14643411f435",
+      "TeamID": "Blue"
+    },
+    {
+      "CharacterID": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 63,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "1b120d0a-cdb9-88b9-72d2-10b4fef96834",
+        "PlayerTitleID": "253b6de8-697d-7520-3628-2f79b32cdbf9",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "7c04a679-81be-6599-a9e3-c5c50a0dd378"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 14,
+        "Rank": 12,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "7c04a679-81be-6599-a9e3-c5c50a0dd378",
+      "TeamID": "Red"
+    },
+    {
+      "CharacterID": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 410,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "e5c11ce6-130a-0938-3f7e-0e66e65cfb0a",
+        "PlayerTitleID": "476cf216-83f2-3dad-173c-0014c7678ea5",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "2df19c3a-84af-53a2-14ad-fb4a5149da97"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 63,
+        "Rank": 24,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "2df19c3a-84af-53a2-14ad-fb4a5149da97",
+      "TeamID": "Red"
+    },
+    {
+      "CharacterID": "dade69b4-4f5a-8528-247b-219e5a1facd6",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 12,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "69f222af-c4ee-b85b-764c-169f5a614d6d",
+        "PlayerTitleID": "944b3b94-ddaa-3c70-e1cb-b756c310b549",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "afda2dcd-250c-c519-8c69-b01acd88451b"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 3,
+        "Rank": 6,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "afda2dcd-250c-c519-8c69-b01acd88451b",
+      "TeamID": "Red"
+    },
+    {
+      "CharacterID": "5f8d3a7f-467b-97f3-062c-13acf203c006",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 178,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "48553b37-8446-f3c9-d67f-9fc4814bdcc8",
+        "PlayerTitleID": "b4468416-478f-c576-5680-c02f40a890f6",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "34f92b33-aa01-499f-5672-7c24ce70095d"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 29,
+        "Rank": 20,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "34f92b33-aa01-499f-5672-7c24ce70095d",
+      "TeamID": "Red"
+    },
+    {
+      "CharacterID": "bb2a4828-46eb-8cd1-e765-15848195d751",
+      "IsAssociated": false,
+      "IsCoach": false,
+      "PlayerIdentity": {
+        "AccountLevel": 95,
+        "HideAccountLevel": false,
+        "Incognito": false,
+        "PlayerCardID": "9d39dc9e-e217-4d95-09d9-65b5b70b63f4",
+        "PlayerTitleID": "0b1417e5-6104-4731-e91a-0a51706e2349",
+        "PreferredLevelBorderID": "00000000-0000-0000-0000-000000000000",
+        "Subject": "5c33af91-78e0-6516-c5c2-7a502570f439"
+      },
+      "SeasonalBadgeInfo": {
+        "LeaderboardRank": 0,
+        "NumberOfWins": 13,
+        "Rank": 15,
+        "SeasonID": "1101a247-9c2a-18a1-096d-55d076d9ffc5",
+        "WinsByTier": null
+      },
+      "Subject": "5c33af91-78e0-6516-c5c2-7a502570f439",
+      "TeamID": "Red"
+    }
+  ],
+  "ProvisioningFlow": "Matchmaking",
+  "State": "IN_PROGRESS",
+  "Version": 1730000000000
+}

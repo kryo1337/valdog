@@ -1,0 +1,53 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - run: go test ./...
+
+      - name: windows resources
+        working-directory: cmd/valdog
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          V=${VERSION#v}
+          MAJOR=$(echo "$V" | cut -d. -f1)
+          MINOR=$(echo "$V" | cut -d. -f2)
+          PATCH=$(echo "$V" | cut -d. -f3)
+          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@v1.5.0 \
+            -platform-specific=false -64 \
+            -ver-major "$MAJOR" -ver-minor "$MINOR" -ver-patch "$PATCH" \
+            -product-ver-major "$MAJOR" -product-ver-minor "$MINOR" -product-ver-patch "$PATCH" \
+            -file-version "$VERSION" -product-version "$VERSION" \
+            -o resource_windows_amd64.syso versioninfo.json
+
+      - name: build
+        env:
+          CGO_ENABLED: "0"
+          GOOS: windows
+          GOARCH: amd64
+          VERSION: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          go build -trimpath -buildvcs=false \
+            -ldflags "-s -w -H=windowsgui -X main.version=$VERSION -X main.defaultServer=https://valdog.kryo.dev" \
+            -o dist/valdog.exe ./cmd/valdog
+
+      - uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
+        with:
+          files: dist/valdog.exe

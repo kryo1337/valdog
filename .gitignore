@@ -1,0 +1,13 @@
+/dist/
+/valdog
+*.exe
+*.test
+*.out
+go.work
+go.work.sum
+.env
+*.local.*
+.idea/
+.vscode/
+*.swp
+.DS_Store
