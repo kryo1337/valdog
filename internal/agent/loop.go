@@ -7,6 +7,7 @@ import (
 	"io"
 	"time"
 
+	"github.com/kryo1337/valdog/internal/lockfile"
 	"github.com/kryo1337/valdog/pkg/localapi"
 )
 
@@ -150,6 +151,10 @@ func (l *loop) tick(ctx context.Context) time.Duration {
 
 func (l *loop) step(ctx context.Context) time.Duration {
 	l.dial(ctx)
+
+	if l.lockfileMoved() {
+		l.restartSession()
+	}
 
 	if l.sess == nil {
 		s, err := New(ctx, l.o.Session)
@@ -353,6 +358,31 @@ func (l *loop) watchRecovered() {
 	l.watchFails = 0
 	l.nextWatch = time.Time{}
 	l.lastRiot = ""
+}
+
+func (l *loop) lockfileMoved() bool {
+	if l.o.Session.Mock != "" || l.sess == nil {
+		return false
+	}
+	if l.watchFails == 0 && l.riotFails == 0 {
+		return false
+	}
+	path, err := lockfile.DefaultPath()
+	if err != nil {
+		return false
+	}
+	lf, err := lockfile.Read(path)
+	if err != nil {
+		return false
+	}
+	return lf.Port != l.sess.Lockfile.Port || lf.Password != l.sess.Lockfile.Password
+}
+
+func (l *loop) restartSession() {
+	l.logf("riot client restarted, reconnecting")
+	l.watchFails, l.riotFails = 0, 0
+	l.nextWatch = time.Time{}
+	l.dropSession(nil)
 }
 
 func (l *loop) dropSession(err error) {

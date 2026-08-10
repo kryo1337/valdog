@@ -6,6 +6,8 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -58,6 +60,7 @@ func watchedLoop(t *testing.T, mode string) (*loop, *countingRT) {
 
 func loopWith(t *testing.T, mode string, rt http.RoundTripper) *loop {
 	t.Helper()
+	t.Setenv("LOCALAPPDATA", t.TempDir())
 	sess, err := New(context.Background(), Options{
 		Mock: mode,
 		Wrap: func(http.RoundTripper) http.RoundTripper { return rt },
@@ -79,6 +82,21 @@ func loopWith(t *testing.T, mode string, rt http.RoundTripper) *loop {
 	l.nextDial = time.Now().Add(time.Hour)
 	l.nextWatch = time.Now().Add(time.Hour)
 	return l
+}
+
+func writeLockfile(t *testing.T, port int, password string) {
+	t.Helper()
+	path, err := lockfile.DefaultPath()
+	if err != nil {
+		t.Fatalf("lockfile path: %v", err)
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		t.Fatalf("lockfile dir: %v", err)
+	}
+	body := "Riot Client:4242:" + strconv.Itoa(port) + ":" + password + ":https"
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		t.Fatalf("write lockfile: %v", err)
+	}
 }
 
 type riotWS struct {
@@ -382,6 +400,77 @@ func TestWatchBackoffGrowsAcrossSessionDrops(t *testing.T) {
 	l.watchRecovered()
 	if l.watchFails != 0 || !l.nextWatch.IsZero() {
 		t.Fatalf("recovery should reset the backoff: fails = %d, nextWatch = %v", l.watchFails, l.nextWatch)
+	}
+}
+
+func TestRiotClientRestartDropsTheSessionAtOnce(t *testing.T) {
+	l, _ := watchedLoop(t, "menus")
+	var notes []string
+	l.o.Session.Notify = func(s string) { notes = append(notes, s) }
+	writeLockfile(t, l.sess.Lockfile.Port+1, "y")
+
+	l.dead = make(chan error, 1)
+	l.watcherDied(context.Canceled)
+	l.tick(context.Background())
+
+	if l.sess != nil {
+		t.Fatal("a moved lockfile should drop the session on the next tick")
+	}
+	if l.watchFails != 0 {
+		t.Fatalf("watchFails = %d, want the restart to reset the escalation", l.watchFails)
+	}
+	if !l.nextWatch.IsZero() {
+		t.Fatalf("nextWatch = %v, want the backoff cleared", l.nextWatch)
+	}
+	if len(notes) != 0 {
+		t.Fatalf("notifications = %v, want none for a routine restart", notes)
+	}
+}
+
+func TestWatcherFailureWithoutALockfileKeepsTheSession(t *testing.T) {
+	l, _ := watchedLoop(t, "menus")
+	sess := l.sess
+
+	l.dead = make(chan error, 1)
+	l.watcherDied(context.Canceled)
+	l.tick(context.Background())
+
+	if l.sess != sess {
+		t.Fatal("an unreadable lockfile must not drop the session")
+	}
+	if l.watchFails != 1 {
+		t.Fatalf("watchFails = %d, want the escalation left alone", l.watchFails)
+	}
+}
+
+func TestRiotClientRestartKeepsTheOutageReported(t *testing.T) {
+	l, _ := watchedLoop(t, "menus")
+	var notes []string
+	l.o.Session.Notify = func(s string) { notes = append(notes, s) }
+	sess := l.sess
+
+	for i := 0; i < watchFailsBeforeNotice; i++ {
+		l.dead = make(chan error, 1)
+		l.watcherDied(context.Canceled)
+	}
+	if !l.eventsDown || len(notes) != 1 {
+		t.Fatalf("the outage should notify once: eventsDown = %v, notifications = %v", l.eventsDown, notes)
+	}
+
+	l.sess = sess
+	writeLockfile(t, sess.Lockfile.Port+1, "y")
+	l.tick(context.Background())
+
+	if !l.eventsDown {
+		t.Fatal("a restart must not swallow a reported outage")
+	}
+	if l.watchFails != 0 {
+		t.Fatalf("watchFails = %d, want the restart to reset the escalation", l.watchFails)
+	}
+
+	l.watchRecovered()
+	if len(notes) != 2 || notes[1] != "Riot Client events restored." {
+		t.Fatalf("notifications = %v, want the restore notice", notes)
 	}
 }
 

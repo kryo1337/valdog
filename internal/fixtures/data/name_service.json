@@ -1,0 +1,62 @@
+[
+  {
+    "DisplayName": "MockSelf#EUW",
+    "Subject": "00000000-0000-4000-8000-000000000001",
+    "GameName": "MockSelf",
+    "TagLine": "EUW"
+  },
+  {
+    "DisplayName": "Aurora#0001",
+    "Subject": "2df19c3a-84af-53a2-14ad-fb4a5149da97",
+    "GameName": "Aurora",
+    "TagLine": "0001"
+  },
+  {
+    "DisplayName": "Bastion#0002",
+    "Subject": "34f92b33-aa01-499f-5672-7c24ce70095d",
+    "GameName": "Bastion",
+    "TagLine": "0002"
+  },
+  {
+    "DisplayName": "Cinder#0003",
+    "Subject": "3613d238-33ae-a526-fe0f-14643411f435",
+    "GameName": "Cinder",
+    "TagLine": "0003"
+  },
+  {
+    "DisplayName": "Drift#0004",
+    "Subject": "5c33af91-78e0-6516-c5c2-7a502570f439",
+    "GameName": "Drift",
+    "TagLine": "0004"
+  },
+  {
+    "DisplayName": "Ember#0005",
+    "Subject": "7849ebcb-02b9-a1e2-6270-c294a8799613",
+    "GameName": "Ember",
+    "TagLine": "0005"
+  },
+  {
+    "DisplayName": "Frost#0006",
+    "Subject": "7c04a679-81be-6599-a9e3-c5c50a0dd378",
+    "GameName": "Frost",
+    "TagLine": "0006"
+  },
+  {
+    "DisplayName": "Glint#0007",
+    "Subject": "afda2dcd-250c-c519-8c69-b01acd88451b",
+    "GameName": "Glint",
+    "TagLine": "0007"
+  },
+  {
+    "DisplayName": "Halo#0008",
+    "Subject": "b7dd5f5a-3417-f85d-92a8-9a1172d8f7e1",
+    "GameName": "Halo",
+    "TagLine": "0008"
+  },
+  {
+    "DisplayName": "Iris#0009",
+    "Subject": "fab256e5-008d-9593-f147-6c9b7dd7a6a1",
+    "GameName": "Iris",
+    "TagLine": "0009"
+  }
+]

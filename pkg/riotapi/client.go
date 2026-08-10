@@ -1,6 +1,7 @@
 package riotapi
 
 import (
+	"bytes"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -41,6 +42,8 @@ const (
 	MethodPregameMatch   = "pregameMatch"
 	MethodCoreGamePlayer = "coreGamePlayer"
 	MethodCoreGameMatch  = "coreGameMatch"
+	MethodRiotNames      = "riotNames"
+	MethodRiotMMR        = "riotMMR"
 )
 
 type Tokens struct {
@@ -60,6 +63,7 @@ type Config struct {
 
 type Client struct {
 	glz     string
+	pd      string
 	http    *http.Client
 	refresh func(context.Context) (Tokens, error)
 	sleep   func(time.Duration)
@@ -76,6 +80,7 @@ func New(cfg Config) *Client {
 	}
 	return &Client{
 		glz:     fmt.Sprintf("https://glz-%s-1.%s.a.pvp.net", cfg.Region, cfg.Shard),
+		pd:      fmt.Sprintf("https://pd.%s.a.pvp.net", cfg.Shard),
 		http:    hc,
 		refresh: cfg.RefreshTokens,
 		sleep:   cfg.Sleep,
@@ -130,11 +135,22 @@ func (c *Client) wait(ctx context.Context, d time.Duration) error {
 }
 
 func (c *Client) do(ctx context.Context, url string) (int, []byte, error) {
+	return c.send(ctx, http.MethodGet, url, nil)
+}
+
+func (c *Client) send(ctx context.Context, method, url string, payload []byte) (int, []byte, error) {
 	refreshed := false
 	for attempt := 0; attempt < maxAttempts; attempt++ {
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+		var reader io.Reader
+		if payload != nil {
+			reader = bytes.NewReader(payload)
+		}
+		req, err := http.NewRequestWithContext(ctx, method, url, reader)
 		if err != nil {
 			return 0, nil, err
+		}
+		if payload != nil {
+			req.Header.Set("Content-Type", "application/json")
 		}
 		tokens, version := c.auth()
 		req.Header.Set("Authorization", "Bearer "+tokens.AccessToken)
@@ -180,7 +196,7 @@ func (c *Client) do(ctx context.Context, url string) (int, []byte, error) {
 		}
 		return resp.StatusCode, body, nil
 	}
-	return 0, nil, fmt.Errorf("riotapi: GET %s: retries exhausted", url)
+	return 0, nil, fmt.Errorf("riotapi: %s %s: retries exhausted", method, url)
 }
 
 func (c *Client) Raw(ctx context.Context, method, puuid, matchID string) (int, []byte, error) {
@@ -192,24 +208,28 @@ func (c *Client) Raw(ctx context.Context, method, puuid, matchID string) (int, [
 }
 
 func (c *Client) get(ctx context.Context, url string, out any) error {
-	status, body, err := c.do(ctx, url)
+	return c.exchange(ctx, http.MethodGet, url, nil, out)
+}
+
+func (c *Client) exchange(ctx context.Context, method, url string, payload []byte, out any) error {
+	status, body, err := c.send(ctx, method, url, payload)
 	if err != nil {
 		return err
 	}
 	if status == http.StatusTooManyRequests {
-		return fmt.Errorf("%w: GET %s", ErrRateLimit, url)
+		return fmt.Errorf("%w: %s %s", ErrRateLimit, method, url)
 	}
 	switch code := errorCode(body); code {
 	case codeNotFound:
 		return ErrNotInMatch
 	case codeBadClaims:
-		return fmt.Errorf("riotapi: GET %s: %s", url, code)
+		return fmt.Errorf("riotapi: %s %s: %s", method, url, code)
 	}
 	if status != http.StatusOK {
-		return fmt.Errorf("riotapi: GET %s: status %d", url, status)
+		return fmt.Errorf("riotapi: %s %s: status %d", method, url, status)
 	}
 	if err := json.Unmarshal(body, out); err != nil {
-		return fmt.Errorf("riotapi: GET %s: %w", url, err)
+		return fmt.Errorf("riotapi: %s %s: %w", method, url, err)
 	}
 	return nil
 }

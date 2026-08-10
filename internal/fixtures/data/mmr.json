@@ -1,0 +1,45 @@
+{
+  "Version": 1730000000000,
+  "Subject": "00000000-0000-4000-8000-000000000001",
+  "NewPlayerExperienceFinished": true,
+  "QueueSkills": {
+    "competitive": {
+      "TotalGamesNeededForRating": 0,
+      "TotalGamesNeededForLeaderboard": 0,
+      "CurrentSeasonGamesNeededForRating": 0,
+      "SeasonalInfoBySeasonID": {
+        "3e47230a-463c-a301-eb7d-67bb60c48fc4": {
+          "SeasonID": "3e47230a-463c-a301-eb7d-67bb60c48fc4",
+          "NumberOfWins": 24,
+          "NumberOfWinsWithPlacements": 24,
+          "NumberOfGames": 51,
+          "Rank": 0,
+          "CapstoneWins": 0,
+          "LeaderboardRank": 0,
+          "CompetitiveTier": 18,
+          "RankedRating": 42,
+          "GamesNeededForRating": 0,
+          "TotalWinsNeededForRank": 0
+        },
+        "52ca6698-41c1-e7de-4008-8994d2221e27": {
+          "SeasonID": "52ca6698-41c1-e7de-4008-8994d2221e27",
+          "NumberOfWins": 11,
+          "NumberOfWinsWithPlacements": 11,
+          "NumberOfGames": 20,
+          "Rank": 0,
+          "CapstoneWins": 0,
+          "LeaderboardRank": 137,
+          "CompetitiveTier": 21,
+          "RankedRating": 210,
+          "GamesNeededForRating": 0,
+          "TotalWinsNeededForRank": 0
+        }
+      }
+    }
+  },
+  "LatestCompetitiveUpdate": {
+    "MatchID": "1d453ab4-681b-8791-8394-e6155fcf16fa",
+    "TierAfterUpdate": 18,
+    "RankedRatingAfterUpdate": 42
+  }
+}

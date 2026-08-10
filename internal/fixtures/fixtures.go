@@ -23,6 +23,8 @@ var Modes = []string{"menus", "pregame", "ingame"}
 
 const notFoundBody = `{"httpStatus":404,"errorCode":"RESOURCE_NOT_FOUND","message":"Resource not found"}`
 
+const nameServicePath = "/name-service/v2/players"
+
 type transport struct {
 	mode string
 }
@@ -37,7 +39,7 @@ func Transport(mode string) (http.RoundTripper, error) {
 }
 
 func (t transport) RoundTrip(req *http.Request) (*http.Response, error) {
-	if req.Method != http.MethodGet {
+	if req.Method != http.MethodGet && !(req.Method == http.MethodPut && req.URL.Path == nameServicePath) {
 		return nil, fmt.Errorf("fixtures: refusing %s %s", req.Method, req.URL)
 	}
 	name := t.resolve(req.URL.Path)
@@ -57,6 +59,8 @@ func (t transport) resolve(p string) string {
 		return "entitlements.json"
 	case "/chat/v4/presences":
 		return "presences_" + t.mode + ".json"
+	case nameServicePath:
+		return "name_service.json"
 	}
 	switch {
 	case strings.HasPrefix(p, "/pregame/v1/players/"):
@@ -67,6 +71,8 @@ func (t transport) resolve(p string) string {
 		return "coregame_player.json"
 	case strings.HasPrefix(p, "/core-game/v1/matches/"):
 		return "coregame_match.json"
+	case strings.HasPrefix(p, "/mmr/v1/players/"):
+		return "mmr.json"
 	}
 	return ""
 }

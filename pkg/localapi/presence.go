@@ -19,6 +19,7 @@ type PrivatePresence struct {
 	PartyID          string
 	PartySize        int
 	AccountLevel     int
+	QueueID          string
 }
 
 type presenceFields struct {
@@ -26,6 +27,7 @@ type presenceFields struct {
 	PartyID          string `json:"partyId"`
 	PartySize        int    `json:"partySize"`
 	AccountLevel     int    `json:"accountLevel"`
+	QueueID          string `json:"queueId"`
 }
 
 type rawPresence struct {
@@ -67,11 +69,15 @@ func DecodePrivate(blob string) (PrivatePresence, error) {
 		if merged.AccountLevel == 0 {
 			merged.AccountLevel = nested.AccountLevel
 		}
+		if merged.QueueID == "" {
+			merged.QueueID = nested.QueueID
+		}
 	}
 	return PrivatePresence{
 		SessionLoopState: ParseState(merged.SessionLoopState),
 		PartyID:          merged.PartyID,
 		PartySize:        merged.PartySize,
 		AccountLevel:     merged.AccountLevel,
+		QueueID:          merged.QueueID,
 	}, nil
 }
