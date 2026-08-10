@@ -18,13 +18,15 @@ const (
 	fetchInFlight    = 4 * fetchConcurrency
 	fetchTimeout     = 30 * time.Second
 	maxResultBytes   = 1<<20 - 4<<10
-	fetchBudget      = 14
+	fetchBudget      = 10
 	fetchWindow      = time.Minute
 
 	maxBatchPUUIDs   = 12
 	nameChunk        = 8
 	batchConcurrency = 3
-	batchTimeout     = 25 * time.Second
+	batchSlots       = 2
+	batchBudget      = 8
+	batchTimeout     = 12 * time.Second
 	riotHTTPBudget   = 60
 )
 
@@ -32,6 +34,7 @@ var (
 	errNoRiotSession = errors.New("no riot session")
 	errBadFetchArgs  = errors.New("invalid fetch arguments")
 	errFetchBudget   = fmt.Errorf("local rate limit: at most %d fetches per minute", fetchBudget)
+	errBatchBudget   = fmt.Errorf("local rate limit: at most %d batches per minute", batchBudget)
 	errRiotBudget    = fmt.Errorf("local rate limit: at most %d riot requests per minute", riotHTTPBudget)
 	errFetchBacklog  = errors.New("too many fetches in flight")
 )
@@ -78,8 +81,10 @@ type resultSink interface {
 
 type executor struct {
 	sem      chan struct{}
+	batchSem chan struct{}
 	inFlight chan struct{}
 	budget   *budget
+	batch    *budget
 	riot     *budget
 
 	mu     sync.Mutex
@@ -89,10 +94,16 @@ type executor struct {
 func newExecutor() *executor {
 	return &executor{
 		sem:      make(chan struct{}, fetchConcurrency),
+		batchSem: make(chan struct{}, batchSlots),
 		inFlight: make(chan struct{}, fetchInFlight),
 		budget:   &budget{limit: fetchBudget, now: time.Now},
+		batch:    &budget{limit: batchBudget, now: time.Now},
 		riot:     &budget{limit: riotHTTPBudget, now: time.Now},
 	}
+}
+
+func isBatchMethod(method string) bool {
+	return method == riotapi.MethodRiotNames || method == riotapi.MethodRiotMMR
 }
 
 func (e *executor) setClient(c *riotapi.Client) {
@@ -111,14 +122,18 @@ func (e *executor) handle(ctx context.Context, conn resultSink, cmd fetchCmd) {
 		conn.sendResult(cmd.ID, 0, nil, errFetchBacklog.Error())
 		return
 	}
+	sem := e.sem
+	if isBatchMethod(cmd.Method) {
+		sem = e.batchSem
+	}
 	go func() {
 		defer func() { <-e.inFlight }()
 		select {
-		case e.sem <- struct{}{}:
+		case sem <- struct{}{}:
 		case <-ctx.Done():
 			return
 		}
-		defer func() { <-e.sem }()
+		defer func() { <-sem }()
 
 		status, body, err := e.run(ctx, cmd)
 		switch {
@@ -169,14 +184,17 @@ func (e *executor) run(ctx context.Context, cmd fetchCmd) (int, []byte, error) {
 	if c == nil {
 		return 0, nil, errNoRiotSession
 	}
+	if isBatchMethod(cmd.Method) {
+		if !e.batch.take() {
+			return 0, nil, errBatchBudget
+		}
+		if cmd.Method == riotapi.MethodRiotNames {
+			return e.riotNames(ctx, c, cmd.PUUIDs)
+		}
+		return e.riotMMR(ctx, c, cmd.PUUIDs)
+	}
 	if !e.budget.take() {
 		return 0, nil, errFetchBudget
-	}
-	switch cmd.Method {
-	case riotapi.MethodRiotNames:
-		return e.riotNames(ctx, c, cmd.PUUIDs)
-	case riotapi.MethodRiotMMR:
-		return e.riotMMR(ctx, c, cmd.PUUIDs)
 	}
 	fctx, cancel := context.WithTimeout(ctx, fetchTimeout)
 	defer cancel()

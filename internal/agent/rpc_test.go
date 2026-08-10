@@ -103,6 +103,51 @@ func TestExecutorStopsFetchingOverBudget(t *testing.T) {
 	}
 }
 
+func TestSpentFetchBudgetLeavesTheBatchesAlone(t *testing.T) {
+	rt := &riotRT{}
+	e := newBatchExecutor(rt)
+	for range fetchBudget {
+		if !e.budget.take() {
+			t.Fatal("the fetch budget is smaller than its own limit")
+		}
+	}
+
+	status, _, err := e.run(context.Background(), fetchCmd{
+		Method: riotapi.MethodRiotNames,
+		PUUIDs: []string{puuidN(1)},
+	})
+	if err != nil || status != http.StatusOK {
+		t.Fatalf("riotNames = %d %v, a spent fetch budget must not reach the batches", status, err)
+	}
+}
+
+func TestSpentBatchBudgetLeavesTheRosterFetchAlone(t *testing.T) {
+	rt, err := fixtures.Transport("ingame")
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := newExecutor()
+	e.setClient(riotapi.New(riotapi.Config{HTTPClient: &http.Client{Transport: rt}}))
+	for range batchBudget {
+		if !e.batch.take() {
+			t.Fatal("the batch budget is smaller than its own limit")
+		}
+	}
+
+	if _, _, err := e.run(context.Background(), fetchCmd{
+		Method: riotapi.MethodRiotNames,
+		PUUIDs: []string{puuidN(1)},
+	}); err != errBatchBudget {
+		t.Fatalf("riotNames over the batch budget = %v, want errBatchBudget", err)
+	}
+	if _, _, err := e.run(context.Background(), fetchCmd{
+		Method: riotapi.MethodCoreGamePlayer,
+		PUUID:  "11111111-1111-1111-1111-111111111111",
+	}); err != nil {
+		t.Fatalf("coreGamePlayer = %v, a spent batch budget must not starve the roster", err)
+	}
+}
+
 func TestExecutorRejectsFetchBacklog(t *testing.T) {
 	e := newExecutor()
 	sink := chanSink{results: make(chan string, fetchInFlight)}
