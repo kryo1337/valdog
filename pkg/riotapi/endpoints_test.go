@@ -4,6 +4,8 @@ import (
 	"context"
 	"net/http"
 	"testing"
+
+	"github.com/kryo1337/valdog/internal/fixtures"
 )
 
 const pregameMatchJSON = `{
@@ -62,6 +64,37 @@ func TestCoreGameMatch(t *testing.T) {
 	}
 	if len(m.Players) != 2 || m.Players[1].TeamID != "Red" || m.Players[1].CharacterID != "agent-2" {
 		t.Fatalf("got %+v", m.Players)
+	}
+}
+
+func TestMMRCountsPlacementWins(t *testing.T) {
+	rt, err := fixtures.Transport("menus")
+	if err != nil {
+		t.Fatalf("fixtures.Transport: %v", err)
+	}
+	c := New(Config{Region: "eu", Shard: "eu", HTTPClient: &http.Client{Transport: rt}})
+	seasons, err := c.MMR(context.Background(), "p1")
+	if err != nil {
+		t.Fatalf("MMR: %v", err)
+	}
+	if len(seasons) != 2 {
+		t.Fatalf("seasons = %d, want 2", len(seasons))
+	}
+	if seasons[0].Wins != 27 || seasons[0].Games != 51 {
+		t.Errorf("season 0 = %+v, want 27 wins of 51 games", seasons[0])
+	}
+}
+
+func TestMMRFallsBackToWinsWithoutPlacements(t *testing.T) {
+	c, _ := clientWith(t, `{"QueueSkills":{"competitive":{"SeasonalInfoBySeasonID":{
+		"act-a":{"CompetitiveTier":18,"RankedRating":42,"NumberOfWins":24,"NumberOfGames":51}
+	}}}}`)
+	seasons, err := c.MMR(context.Background(), "p1")
+	if err != nil {
+		t.Fatalf("MMR: %v", err)
+	}
+	if len(seasons) != 1 || seasons[0].Wins != 24 {
+		t.Fatalf("seasons = %+v, want 24 wins", seasons)
 	}
 }
 

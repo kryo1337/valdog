@@ -58,11 +58,12 @@ type nameEntry struct {
 }
 
 type seasonalInfo struct {
-	CompetitiveTier int `json:"CompetitiveTier"`
-	RankedRating    int `json:"RankedRating"`
-	NumberOfWins    int `json:"NumberOfWins"`
-	NumberOfGames   int `json:"NumberOfGames"`
-	LeaderboardRank int `json:"LeaderboardRank"`
+	CompetitiveTier            int `json:"CompetitiveTier"`
+	RankedRating               int `json:"RankedRating"`
+	NumberOfWins               int `json:"NumberOfWins"`
+	NumberOfWinsWithPlacements int `json:"NumberOfWinsWithPlacements"`
+	NumberOfGames              int `json:"NumberOfGames"`
+	LeaderboardRank            int `json:"LeaderboardRank"`
 }
 
 type mmrPlayer struct {

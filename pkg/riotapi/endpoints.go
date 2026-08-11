@@ -74,7 +74,7 @@ func (c *Client) MMR(ctx context.Context, puuid string) ([]RiotSeason, error) {
 			ActID:       actID,
 			Tier:        s.CompetitiveTier,
 			RR:          s.RankedRating,
-			Wins:        s.NumberOfWins,
+			Wins:        max(s.NumberOfWinsWithPlacements, s.NumberOfWins),
 			Games:       s.NumberOfGames,
 			Leaderboard: s.LeaderboardRank,
 		})
